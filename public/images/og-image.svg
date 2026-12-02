@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <radialGradient id="g" cx="78%" cy="55%" r="55%">
+      <stop offset="0" stop-color="#087BFF" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#05070D" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0V40" fill="none" stroke="#1E324E" stroke-width="1" opacity=".5"/>
+    </pattern>
+  </defs>
+  <rect width="1200" height="630" fill="#05070D"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <g transform="translate(80 120)">
+    <g fill="#087BFF"><path d="M0 0h10l-6 22H-6z"/><path d="M16 0h10l-6 22H10z"/><path d="M32 0h10l-6 22H26z"/><path d="M48 0h10l-6 22H42z"/></g>
+    <text x="76" y="19" fill="#F5F8FF" font-family="Arial, sans-serif" font-size="22" letter-spacing="3">ENGINEERED FOR PERFORMANCE</text>
+    <text x="0" y="140" fill="#F5F8FF" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="104">BONDAPALLI</text>
+    <text x="0" y="250" fill="#087BFF" font-family="Arial Black, Arial, sans-serif" font-weight="900" font-size="104">PRANEETH</text>
+    <text x="0" y="320" fill="#9AA9BC" font-family="Arial, sans-serif" font-size="28" letter-spacing="2">AI &amp; SOFTWARE ENGINEER  |  MOTORSPORT DATA ANALYTICS</text>
+  </g>
+  <rect x="0" y="600" width="1200" height="30" fill="#087BFF"/>
+</svg>

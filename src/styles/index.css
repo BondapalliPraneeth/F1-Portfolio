@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   THEME TOKENS: change the site's colours here (RGB triplets).
+   3D scene colours live in src/utils/theme.ts
+   ============================================================ */
+:root {
+  --c-bg: 5 7 13;          /* #05070D midnight black: primary background */
+  --c-bg2: 8 20 38;        /* #081426 deep navy: secondary background */
+  --c-surface: 13 29 52;   /* #0D1D34 raised surface */
+  --c-line: 30 50 78;      /* #1E324E grid lines / borders */
+  --c-accent: 8 123 255;   /* #087BFF electric blue: primary accent */
+  --c-accent-deep: 4 74 168; /* #044AA8 pressed / deep accent */
+  --c-accent2: 0 183 255;  /* #00B7FF racing blue: secondary accent */
+  --c-ice: 125 211 252;    /* #7DD3FC ice blue: highlight */
+  --c-white: 245 248 255;  /* #F5F8FF main text */
+  --c-muted: 154 169 188;  /* #9AA9BC cool grey: secondary text */
+  --c-live: 52 211 153;    /* live project dot */
+  --c-dev: 125 211 252;    /* complete / in development dot */
+  --c-plan: 154 169 188;   /* planned dot */
+}
+
+html { background: rgb(var(--c-bg)); color-scheme: dark; }
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+body {
+  @apply bg-ink text-paper font-sans antialiased;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: rgb(var(--c-accent)); color: #fff; }
+:focus-visible { outline: 2px solid rgb(var(--c-accent)); outline-offset: 3px; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: rgb(var(--c-bg)); }
+::-webkit-scrollbar-thumb { background: rgb(var(--c-line)); border-radius: 8px; }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--c-accent)); }
+
+@layer components {
+  .container-x { @apply mx-auto w-full max-w-[1680px] px-4 sm:px-8 lg:px-12; }
+
+  /* Angled (parallelogram) shapes used for buttons and tags */
+  .clip-angle { clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); }
+  .clip-angle-sm { clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%); }
+  .clip-corner { clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px)); }
+
+  .tech-grid {
+    background-image:
+      linear-gradient(rgb(var(--c-line) / 0.22) 1px, transparent 1px),
+      linear-gradient(90deg, rgb(var(--c-line) / 0.22) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+  .label-mono { @apply font-mono text-[11px] uppercase tracking-[0.18em] text-muted; }
+  .panel { @apply relative border border-line/70 bg-ink2/80; }
+}
+
+.skip-link { position: absolute; left: -9999px; top: 8px; z-index: 100; }
+.skip-link:focus { left: 8px; background: rgb(var(--c-accent)); color: #fff; padding: 8px 16px; font-family: 'JetBrains Mono', monospace; font-size: 12px; }
+
+@keyframes scrollDot { 0% { transform: translateY(0); opacity: 1 } 80% { transform: translateY(9px); opacity: 0 } 100% { opacity: 0 } }
+.animate-scroll-dot { animation: scrollDot 1.8s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: .25 } }
+.animate-blink { animation: blink 1.2s steps(2) infinite; }
+@keyframes smoke { 0%,100% { transform: translateX(-3%) scale(1); opacity: .55 } 50% { transform: translateX(3%) scale(1.06); opacity: .8 } }
+.animate-smoke { animation: smoke 16s ease-in-out infinite; }
+@keyframes marquee { from { transform: translateX(0) } to { transform: translateX(-50%) } }
+
+
+/* ============ CINEMATIC INTRO ============ */
+.intro-floor {
+  background-image:
+    linear-gradient(rgb(var(--c-accent) / 0.5) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--c-accent) / 0.35) 1px, transparent 1px);
+  background-size: 64px 64px;
+  transform: perspective(520px) rotateX(64deg);
+  transform-origin: 50% 100%;
+  mask-image: linear-gradient(to top, #000 10%, transparent 85%);
+  -webkit-mask-image: linear-gradient(to top, #000 10%, transparent 85%);
+  animation: introGrid 1.6s linear infinite;
+}
+@keyframes introGrid { to { background-position: 0 64px, 0 0; } }
+.intro-float { animation: introFloat 7s ease-in-out infinite; }
+@keyframes introFloat { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-10px) } }
+.intro-start { box-shadow: 0 0 0 rgba(8,123,255,0); transition: transform .3s, filter .3s; filter: drop-shadow(0 0 18px rgba(8,123,255,.45)); }
+.intro-start:hover, .intro-start:focus-visible { transform: translateY(-2px) scale(1.03); filter: drop-shadow(0 0 30px rgba(0,183,255,.8)); }
+.intro-start-shine { left: -40%; animation: introShine 2.8s ease-in-out infinite; }
+@keyframes introShine { 0%, 55% { left: -40% } 100% { left: 120% } }
+.intro-blur {
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  mask-image: radial-gradient(ellipse at center, transparent 22%, #000 62%);
+  -webkit-mask-image: radial-gradient(ellipse at center, transparent 22%, #000 62%);
+}
+.intro-streak { stroke-dasharray: 6 60; animation: introStreak .45s linear infinite; }
+@keyframes introStreak { from { stroke-dashoffset: 66 } to { stroke-dashoffset: 0 } }
+/* Name stage track: lane lines tilted into the distance that rush from the
+   horizon (top) down toward the viewer (bottom). */
+.intro-track {
+  --dash: repeating-linear-gradient(180deg, rgb(var(--c-accent2) / .75) 0 70px, transparent 70px 170px);
+  --edge: linear-gradient(rgb(var(--c-accent) / .9), rgb(var(--c-accent) / .9));
+  background-image: var(--edge), var(--edge), var(--dash), var(--dash), var(--dash), var(--dash);
+  background-size: 3px 100%, 3px 100%, 3px 170px, 3px 170px, 3px 170px, 3px 170px;
+  background-repeat: no-repeat, no-repeat, repeat-y, repeat-y, repeat-y, repeat-y;
+  background-position: 24% 0, 76% 0, 37% 0, 45.7% 0, 54.3% 0, 63% 0;
+  transform: perspective(560px) rotateX(63deg);
+  transform-origin: 50% 100%;
+  mask-image: linear-gradient(to top, #000 25%, transparent 95%);
+  -webkit-mask-image: linear-gradient(to top, #000 25%, transparent 95%);
+  animation: introTrack .32s linear infinite;
+  opacity: .85;
+}
+@keyframes introTrack {
+  to { background-position: 24% 0, 76% 0, 37% 170px, 45.7% 170px, 54.3% 170px, 63% 170px; }
+}
+.intro-checker {
+  background-image: conic-gradient(#F5F8FF 25%, #05070D 0 50%, #F5F8FF 0 75%, #05070D 0);
+  background-size: 8px 8px;
+  box-shadow: 0 0 18px rgba(8,123,255,.7);
+}
+@media (min-width: 640px) { .intro-checker { background-size: 10px 10px; } }
+.lab-panel { animation: labIn .45s cubic-bezier(.22,1,.36,1); }
+@keyframes labIn { from { opacity: 0; transform: translateY(10px) } to { opacity: 1; transform: none } }
+
+/* custom cursor ring */
+.race-cursor {
+  width: 28px; height: 28px; border-radius: 9999px;
+  border: 1.5px solid rgb(var(--c-accent2) / .8);
+  box-shadow: 0 0 12px rgb(var(--c-accent) / .45);
+  transition: width .2s, height .2s, background-color .2s, opacity .3s;
+  will-change: transform;
+}
+.race-cursor[data-active="1"] { width: 46px; height: 46px; background: rgb(var(--c-accent) / .12); }
+.race-cursor[data-down="1"] { width: 20px; height: 20px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
