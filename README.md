@@ -89,7 +89,7 @@ A scroll-driven section on the homepage with 10 study cars, one for each team on
 | CV / resume PDF | put the file in `public/` and set `resumeUrl` in `src/data/profile.ts` |
 | More project screenshots | put files in `public/images/projects/<slug>/` and list them in that project's `screenshots` in `src/data/projects.ts` |
 | Live URL for a project deployed later | `src/data/projects.ts` → set `liveUrl` and change `status` to `'live'` |
-| Site domain | `index.html` (canonical, Open Graph, Twitter), `public/sitemap.xml`, `public/robots.txt`: replace `your-domain.vercel.app` |
+| Site domain | `index.html` (canonical, Open Graph, Twitter), `public/sitemap.xml`, `public/robots.txt`: set to `f1-car-portfolio.netlify.app` |
 | Certifications (hidden while empty) | `src/data/achievements.ts` → `certifications` |
 | Social preview image | `public/images/og-image.svg`. Most social networks need PNG or JPG, so export a 1200×630 PNG and update the `og:image` tag |
 

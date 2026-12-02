@@ -1,13 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://your-domain.vercel.app/</loc><changefreq>monthly</changefreq></url>
-  <url><loc>https://your-domain.vercel.app/about</loc><changefreq>monthly</changefreq></url>
-  <url><loc>https://your-domain.vercel.app/experience</loc><changefreq>monthly</changefreq></url>
-  <url><loc>https://your-domain.vercel.app/projects</loc><changefreq>monthly</changefreq></url>
-  <url><loc>https://your-domain.vercel.app/projects/f1-telemetry</loc><changefreq>monthly</changefreq></url>
-  <url><loc>https://your-domain.vercel.app/projects/race-strategy</loc><changefreq>monthly</changefreq></url>
-  <url><loc>https://your-domain.vercel.app/projects/ai-race-engineer</loc><changefreq>monthly</changefreq></url>
-  <url><loc>https://your-domain.vercel.app/projects/3d-car-explorer</loc><changefreq>monthly</changefreq></url>
-  <url><loc>https://your-domain.vercel.app/skills</loc><changefreq>monthly</changefreq></url>
-  <url><loc>https://your-domain.vercel.app/contact</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://f1-car-portfolio.netlify.app/</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://f1-car-portfolio.netlify.app/about</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://f1-car-portfolio.netlify.app/experience</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://f1-car-portfolio.netlify.app/projects</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://f1-car-portfolio.netlify.app/projects/f1-telemetry</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://f1-car-portfolio.netlify.app/projects/race-strategy</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://f1-car-portfolio.netlify.app/projects/ai-race-engineer</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://f1-car-portfolio.netlify.app/projects/3d-car-explorer</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://f1-car-portfolio.netlify.app/skills</loc><changefreq>monthly</changefreq></url>
+  <url><loc>https://f1-car-portfolio.netlify.app/contact</loc><changefreq>monthly</changefreq></url>
 </urlset>
